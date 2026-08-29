@@ -1,0 +1,3 @@
+instagrapi
+moviepy
+imageio-ffmpeg

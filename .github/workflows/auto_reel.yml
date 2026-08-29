@@ -1,0 +1,31 @@
+name: Auto Instagram Reel Bot
+
+on:
+  schedule:
+    # Har 15 minute mein script chalegi (GitHub ke liye 15 min safe hai)
+    - cron: '*/15 * * * *'
+  workflow_dispatch: # Isse aap GitHub website se manually bhi button daba kar chala sakte ho
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check out repository code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install instagrapi moviepy imageio-ffmpeg
+
+    - name: Run Bot
+      env:
+        INSTA_SESSION_ID: ${{ secrets.INSTA_SESSION_ID }}
+      run: |
+        python bot.py
