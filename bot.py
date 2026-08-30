@@ -91,9 +91,9 @@ try:
   
   selected_caption = random.choice(viral_captions)
 
-  # 3. Instagram Upload (यहाँ बदलाव किया गया है फेसबुक शेयरिंग के लिए)
+  # 3. Instagram Upload
   print(f"Instagram par Reel upload ho rahi hai. Caption: {selected_caption}")
-  media = cl.clip_upload(processed_video_path, caption=selected_caption, share_to_facebook=True)
+  media = cl.clip_upload(processed_video_path, caption=selected_caption)
   print(f"✅ Upload Successful! Media ID: {media.pk}")
 
   # 4. Cleanup
