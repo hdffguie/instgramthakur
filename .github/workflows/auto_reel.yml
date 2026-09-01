@@ -3,7 +3,7 @@ name: Auto Instagram Reel Bot
 on:
   schedule:
     # Har 15 minute mein script chalegi (GitHub ke liye 15 min safe hai)
-    - cron: '*/30 * * * *'
+    - cron: '*/58 * * * *'
   workflow_dispatch: # Isse aap GitHub website se manually bhi button daba kar chala sakte ho
 
 jobs:
